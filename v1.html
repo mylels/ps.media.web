@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psolstice Media</title>
+<meta name="claude:search" content="Website for Psolstice Media, a company that hosts private YouTube channels and social accounts. A dark galaxy-themed site with blue and purple gradients, an A–Z filterable channel directory styled like a record label roster, an about page and a contact page. Custom circle cursor that turns into a small click label.">
+<style>
+:root{--bg:#05030f;--fg:#f2eeff;--dim:#8c84b3;--purple:#a45cff;--blue:#3b6cff;--line:rgba(164,92,255,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:-2;
+background:radial-gradient(ellipse at 20% 15%,rgba(164,92,255,.55),transparent 55%),
+radial-gradient(ellipse at 85% 80%,rgba(59,108,255,.6),transparent 55%),
+radial-gradient(ellipse at 60% 40%,rgba(120,60,200,.25),transparent 60%),
+linear-gradient(160deg,#0a0830,#1a0b45 55%,#07123d)}
+#stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;position:relative;z-index:5}
+.logo{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:14px;text-decoration:none;color:var(--fg)}
+nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a:hover,nav a.on{color:var(--fg)}
+main{padding:0 5vw 60px;min-height:calc(100vh - 140px)}
+.view{display:none;opacity:0;transform:translateX(48px);transition:opacity .3s ease,transform .3s ease}.view.on{display:block}.view.in{opacity:1;transform:none}.view.out{opacity:0;transform:translateX(-48px)}
+.back{display:inline-block;color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}.back:hover{color:var(--purple)}
+.meta{color:var(--dim);letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:-14px 0 24px}.btns.left{justify-content:flex-start;margin-top:28px}
+@media (prefers-reduced-motion:reduce){.view{transition:none}}
+.hero{min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,9vw,112px);margin:0;letter-spacing:-.03em;line-height:.95;text-transform:uppercase;font-weight:800;
+background:linear-gradient(90deg,#9bb4ff,#d3a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin:18px 0 38px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;padding:16px 38px;border:1px solid var(--purple);color:var(--fg);text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:13px;background:rgba(10,6,40,.45);backdrop-filter:blur(6px);transition:background .2s}
+.btn:hover{background:var(--purple)}
+h2{font-size:clamp(28px,5vw,56px);text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 28px}
+.dir{display:flex;gap:5vw;align-items:flex-start}
+.az{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px;flex:none;border-right:1px solid var(--line);padding-right:18px}
+.az button{background:none;border:0;color:var(--fg);font:600 14px/1.5 inherit;letter-spacing:.1em;padding:1px 4px;text-align:left;text-transform:uppercase}
+.az button:disabled{color:#463f6b}
+.az button.on{color:var(--purple)}
+.az button.all{font-size:11px;margin-bottom:6px}
+.list{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.row:first-child{border-top:1px solid var(--line)}
+.row b{font-size:clamp(22px,4vw,44px);text-transform:uppercase;letter-spacing:-.01em;font-weight:700}
+.row span{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.row:hover b{color:var(--purple)}
+.empty{color:var(--dim);padding:30px 0}
+.prose{max-width:720px;line-height:1.7;color:#d9d3f2}
+.prose p{margin:0 0 18px}
+.big{font-size:clamp(20px,4vw,40px);word-break:break-word;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--purple)}
+footer{padding:20px 5vw;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#cur{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:999;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:transparent;transition:width .18s,height .18s,margin .18s,border-radius .18s,border-color .18s,background .18s,color .18s;opacity:0}
+#cur.hov{width:64px;height:24px;margin:-12px 0 0 -32px;border-radius:4px;border-color:var(--purple);background:rgba(164,92,255,.25);color:#fff}
+@media (pointer:fine){body.cc,body.cc *{cursor:none!important}}
+@media (pointer:coarse){#cur{display:none}}
+@media (max-width:700px){.dir{flex-direction:column;gap:18px}.az{position:static;flex-direction:row;flex-wrap:wrap;border-right:0;padding:0 0 12px;border-bottom:1px solid var(--line);width:100%}nav a{margin-left:12px}.row{flex-direction:column;gap:6px}.row span{text-align:left}}
+</style>
+</head>
+<body>
+<div id="sky"></div><canvas id="stars"></canvas><div id="cur">click</div>
+<header><a class="logo" href="#home">Psolstice Media</a>
+<nav><a href="#channels" data-n="channels">Our Channels</a><a href="#about" data-n="about">About</a><a href="#contact" data-n="contact">Contact</a></nav></header>
+<main>
+<section class="view" id="v-home"><div class="hero"><h1>Psolstice<br>Media</h1><p>Channels · Podcasts · Social</p>
+<div class="btns"><a class="btn" href="#channels">Our Channels</a><a class="btn" href="#about">About</a></div></div></section>
+
+<section class="view" id="v-channels"><h2>Our Channels</h2>
+<div class="dir"><div class="az" id="az"></div><div class="list" id="list"></div></div></section>
+
+<section class="view" id="v-channel"></section>
+
+<section class="view" id="v-about"><h2>About</h2><div class="prose">
+<p>Hi, my name’s Myles, and I’m an instrumentalist and music producer from Reading, UK. I go by <b>psolstice</b>, and I’m the owner of Psolstice Media.</p>
+<p>My music journey started in 2018, when my parents signed me up to a band practice group for people my age, playing drums. When COVID hit in 2020 I had to leave, so I practised on my own and found an old guitar in my attic. I began recording demos of random guitar bits on my phone’s voice memos app.</p>
+<p>After that I downloaded a demo of FL Studio and started experimenting. Around 2022 I met my mate Sean, and we started making demos together and released our first track under the alias “boardasteam”, called “digitally”. We kept going and put out our debut album in 2024. I later moved to Ableton, and after plenty of trial and error made “last known”, which ultimately became psolstice. A couple of months later I released my first album, “constellations” (all track titling was done by Sean, so big props to him).</p>
+<p>On top of the music, I’ve been a video editor since around 2019, working on everything from IRL content to gaming content. I’ve used Premiere Pro (my current), Sony Vegas, DaVinci Resolve and Final Cut Pro.</p>
+<p>That’s a little introduction to me. Thanks for reading :)</p>
+</div></section>
+
+<section class="view" id="v-contact"><h2>Contact</h2>
+<p class="prose">Questions, collaborations or channel enquiries — drop us an email.</p>
+<a class="big" href="mailto:info@psolsticemedia.uk">info@psolsticemedia.uk</a></section>
+</main>
+<footer>© Psolstice Media · psolsticemedia.uk</footer>
+
+<script>
+(function(){
+/* ADD CHANNELS HERE: copy one block, change slug (lowercase letters, numbers, hyphens only), name, type, desc and links. */
+var channels=[
+{slug:"sorry-where-were-we",name:"Sorry, Where Were We?",type:"YouTube · Podcast",desc:"A podcast channel hosted by PSOLSTICE Media. Two mates, one mic, zero plan. We sit down to talk about one thing and end up on about fifteen others. Expect tangents, terrible takes, things we definitely shouldn't say (hence the censor bars), and at least one moment where we have to ask 'sorry, where were we? No script. No filter. Just a giggle."
+,links:[{label:"Watch & follow",url:"https://linktr.ee/sorrywherewerewe" }]},
+{slug:"psolsticebtw",name:"psolstice",type:"YouTube",desc:"A YouTube channel hosted by PSOLSTICE Media. I also make music on spotify.. linktree is there.. go click it.",links:[{label:"Watch & follow",url:"https://linktr.ee/psolstice"}]}
+];
+function key(c){return c.name.replace(/[^A-Za-z0-9]/g,"").charAt(0).toUpperCase()}
+var cur="ALL",az=document.getElementById("az"),list=document.getElementById("list");
+function renderAZ(){
+var has={};channels.forEach(function(c){has[key(c)]=1});
+var h='<button class="all'+(cur==="ALL"?' on':'')+'" data-l="ALL">All</button>';
+for(var i=65;i<91;i++){var L=String.fromCharCode(i);h+='<button data-l="'+L+'"'+(has[L]?'':' disabled')+(cur===L?' class="on"':'')+'>'+L+'</button>'}
+az.innerHTML=h}
+function renderList(){
+var r=channels.filter(function(c){return cur==="ALL"||key(c)===cur}).sort(function(a,b){return a.name.replace(/^@/,"").localeCompare(b.name.replace(/^@/,""))});
+list.innerHTML=r.length?r.map(function(c){return '<a class="row" href="#channel-'+c.slug+'"><b>'+c.name+'</b><span>'+c.type+'</span></a>'}).join(""):'<div class="empty">No channels under this letter.</div>'}
+az.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;cur=b.dataset.l;renderAZ();renderList()});
+renderAZ();renderList();
+
+var views=["home","channels","about","contact"],active=null,tm;
+function find(s){return channels.filter(function(c){return c.slug===s})[0]}
+function showChannel(c){document.getElementById("v-channel").innerHTML='<a class="back" href="#channels">← All channels</a><h2>'+c.name+'</h2><p class="meta">'+c.type+'</p><div class="prose"><p>'+c.desc+'</p></div><div class="btns left">'+c.links.map(function(l){return '<a class="btn" href="'+l.url+'" target="_blank" rel="noopener">'+l.label+'</a>'}).join("")+'</div>'}
+function route(){
+var h=location.hash.slice(1),id=h,nav=h;
+if(h.indexOf("channel-")===0&&find(h.slice(8))){id="channel";nav="channels";showChannel(find(h.slice(8)))}
+else if(views.indexOf(h)<0){id="home";nav="home"}
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.n===nav)});
+var next=document.getElementById("v-"+id);
+if(next===active)return;
+clearTimeout(tm);
+var old=active;active=next;
+if(old){old.classList.remove("in");old.classList.add("out")}
+tm=setTimeout(function(){document.querySelectorAll(".view.on").forEach(function(v){v.classList.remove("on","in","out")});next.classList.add("on");window.scrollTo(0,0);void next.offsetWidth;next.classList.add("in")},old?300:0)}
+window.addEventListener("hashchange",route);route();
+
+var c=document.getElementById("cur");
+if(matchMedia("(pointer:fine)").matches){
+document.body.classList.add("cc");
+document.addEventListener("mousemove",function(e){c.style.opacity=1;c.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"});
+document.addEventListener("mouseover",function(e){c.classList.toggle("hov",!!e.target.closest("a,button:not(:disabled)"))});
+document.addEventListener("mouseleave",function(){c.style.opacity=0});
+}
+
+var cv=document.getElementById("stars"),x=cv.getContext("2d"),S=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;S=[];for(var i=0;i<Math.floor(cv.width*cv.height/5000);i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.2,p:Math.random()*6.28,s:Math.random()*.02+.005})}
+function draw(){x.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){s.p+=s.s;x.globalAlpha=.4+.6*Math.abs(Math.sin(s.p));x.fillStyle="#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()});requestAnimationFrame(draw)}
+size();addEventListener("resize",size);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){S.forEach(function(s){s.s=0})}
+draw();
+})();
+</script>
+</body>
+</html>
